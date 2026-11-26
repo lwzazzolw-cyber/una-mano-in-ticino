@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una mano in Ticino</title>
+<meta name="description" content="Sgomberi di cantine, garage e magazzini in tutto il Ticino, il sabato e la domenica. Preventivo gratuito, smaltimento a norma, sconto passaparola e vendita dei mobili che valgono.">
+<meta property="og:title" content="Una mano in Ticino: sgomberi nel weekend">
+<meta property="og:description" content="Cantine, garage e magazzini svuotati in tutto il Ticino. Sabato e domenica.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"Una mano in Ticino","description":"Sgomberi di cantine, garage, magazzini e appartamenti in Ticino, il sabato e la domenica.","areaServed":{"@type":"AdministrativeArea","name":"Ticino"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"08:00","closes":"18:00"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<style>
+/* Idea di layout: blu notte (fiducia) + ambra calda per le azioni (colori caldi convertono meglio) + un rosso ticinese
+   usato solo per il passaparola. Prova visiva subito (prima/dopo), poi come funziona, vantaggi, prezzo, contatto.
+   Le recensioni vanno tra FAQ e contatto, solo quando saranno vere. */
+:root{
+  --ink:#0E2038;
+  --ink-2:#17304F;
+  --paper:#F3F5F7;
+  --white:#FFFFFF;
+  --amber:#FFB81C;
+  --red:#D7263D;
+  --steel:#4F6277;
+  --steel-lt:#A9BACB;
+  --line:#D3DBE3;
+  --focus:#0E2038;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:clamp(16px,4vw,48px);
+  --head:64px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55}
+svg{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+.dark :focus-visible,.site-head :focus-visible,.contact-box :focus-visible,.result :focus-visible{--focus:var(--amber)}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter)}
+section[id]{scroll-margin-top:var(--head)}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.92;letter-spacing:.005em;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.6vw,4.2rem);font-weight:800}
+h3{font-size:1.55rem;font-weight:800}
+.kicker{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;color:var(--steel);display:flex;gap:.7rem;align-items:center;margin-bottom:1rem}
+.kicker::before{content:"";width:2.2rem;height:6px;background:var(--amber)}
+.dark .kicker,.contact-box .kicker{color:var(--steel-lt)}
+.lead{font-size:1.18rem;max-width:36rem;color:var(--steel)}
+.dark{background:var(--ink);color:var(--paper)}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--paper)}
+.site-head .wrap{height:var(--head);display:flex;align-items:center;gap:1.5rem;justify-content:space-between}
+.logo{font-family:var(--display);font-weight:900;font-size:1.55rem;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:.6rem;letter-spacing:.04em;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:1.5rem;font-weight:500;font-size:.98rem}
+.nav a{text-decoration:none;padding:.3rem 0;background:linear-gradient(var(--amber),var(--amber)) 0 100%/0 3px no-repeat;transition:background-size .25s}
+.nav a:hover{background-size:100% 3px}
+.head-cta{display:flex;align-items:center;gap:1rem}
+.tel{font-weight:700;white-space:nowrap;text-decoration:none}
+@media (max-width:980px){.nav{display:none}}
+@media (max-width:640px){.tel{display:none}}
+
+/* Bottoni */
+.btn{--bg:var(--amber);--fg:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:.7rem;padding:.9rem 1.4rem;border:2px solid var(--ink);background:var(--bg);color:var(--fg);font:700 1rem var(--body);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(5px)}
+.btn.ghost{--bg:transparent}
+.site-head .btn{padding:.55rem 1rem;box-shadow:3px 3px 0 var(--paper);border-color:var(--paper)}
+.site-head .btn:hover{box-shadow:5px 5px 0 var(--paper)}
+
+/* Hero */
+.hero{padding:clamp(1.8rem,4vw,3.6rem) 0 clamp(1.6rem,3vw,2.6rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:clamp(1.4rem,3.5vw,3.4rem);align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.8rem);font-weight:900;line-height:.88;margin-bottom:1.3rem}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.07em}
+.hero h1 .w{display:inline-block}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl-bar{position:absolute;left:-.04em;right:-.04em;bottom:.02em;height:.34em;background:var(--amber);z-index:-1}
+.hero-lead{font-size:1.2rem;max-width:32rem;margin-bottom:1.6rem;color:var(--steel)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+/* Slider prima/dopo */
+.ba{min-width:0}
+.ba-stage{position:relative;aspect-ratio:8/5;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden;background:#222;--p:6%;touch-action:pan-y;user-select:none;cursor:ew-resize;-webkit-user-select:none}
+.ba-layer{position:absolute;inset:0;width:100%;height:100%}
+.ba-after{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-tag{position:absolute;top:12px;padding:.25rem .7rem;font:800 1rem var(--display);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--paper);pointer-events:none}
+.ba-tag-before{right:12px}
+.ba-tag-after{left:12px;background:var(--amber);color:var(--ink)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:var(--white);pointer-events:none;box-shadow:0 0 0 1px rgba(14,32,56,.4)}
+.ba-handle{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--amber);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;letter-spacing:-.1em;box-shadow:0 0 0 6px rgba(255,184,28,.35)}
+.ba-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:.3rem .8rem;font-size:.85rem;font-weight:700;pointer-events:none;white-space:nowrap}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.ba-stage.drag{cursor:grabbing}
+.ba-stage:focus-within{outline:3px solid var(--amber);outline-offset:4px}
+.ba-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem;align-items:center}
+.chip{padding:.5rem .95rem;border:2px solid var(--ink);background:transparent;font:700 .95rem var(--body);cursor:pointer;color:inherit;transition:background .15s,transform .15s}
+.chip:hover{background:var(--amber);color:var(--ink)}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--amber)}
+.ba-cap{font-size:.85rem;color:var(--steel);margin-left:auto}
+
+/* Fascia fiducia */
+.trust{background:var(--ink);color:var(--paper)}
+.trust ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;justify-content:space-between;padding-block:1rem;font-weight:700;font-size:.98rem}
+.trust li::before{content:"";display:inline-block;width:.7rem;height:.7rem;background:var(--amber);margin-right:.6rem}
+
+/* Come funziona */
+.load{border-bottom:3px solid var(--ink)}
+.load-stage{min-height:calc(100svh - var(--head));display:flex;align-items:center;padding-block:2.5rem}
+.load-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;width:100%}
+.load h2{margin-bottom:1.6rem}
+.steps{list-style:none;padding:0;display:grid;gap:1.1rem;margin-bottom:1.6rem}
+.step{display:grid;grid-template-columns:3.2rem 1fr;gap:.8rem;align-items:start}
+.step b{font-family:var(--display);font-weight:900;font-size:2.4rem;line-height:.9;color:var(--amber)}
+.step h3{font-size:1.45rem;margin-bottom:.15rem}
+.step p{color:var(--steel-lt);font-size:.98rem;line-height:1.4}
+.meter{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.4rem;letter-spacing:.05em;border-top:3px solid var(--amber);padding-top:.7rem;display:inline-block}
+.meter span{font-size:2.4rem;color:var(--amber);font-variant-numeric:tabular-nums;display:inline-block;min-width:1.7ch}
+.load-scene{position:relative;min-width:0}
+.load-scene svg{width:100%;height:auto;overflow:hidden}
+#done{opacity:0;position:absolute;inset:auto 0 12% 0;text-align:center;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2rem,5vw,3.6rem);color:var(--amber);pointer-events:none}
+@media (max-width:820px){.load-grid{grid-template-columns:1fr}.load-stage{padding-block:3rem}}
+
+/* Vantaggi: passaparola + vendita */
+.perks{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:2rem;align-items:end;margin-bottom:2.5rem}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+@media (max-width:900px){.duo{grid-template-columns:1fr}}
+.perk{position:relative;background:var(--white);border:2px solid var(--ink);padding:1.8rem;display:flex;flex-direction:column;gap:1rem}
+.perk .badge{position:absolute;top:-1.1rem;right:1.2rem;background:var(--red);color:#fff;font:900 1.5rem var(--display);padding:.25rem .8rem;transform:rotate(3deg);letter-spacing:.04em}
+.perk.sell .badge{background:var(--ink);color:var(--amber)}
+.perk h3{font-size:2.2rem}
+.perk ol{list-style:none;padding:0;display:grid;gap:.7rem;counter-reset:s}
+.perk li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:.6rem;color:var(--steel)}
+.perk li::before{content:counter(s);font:900 1.5rem/1 var(--display);color:var(--ink)}
+.perk li b{color:var(--ink)}
+.fine{font-size:.85rem;color:var(--steel)}
+.perk .btn{align-self:flex-start;margin-top:auto}
+.split{margin-top:.4rem;border:2px solid var(--ink);padding:1rem;background:var(--paper)}
+.split label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.4rem}
+.split output{font:900 1.8rem/1 var(--display);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ink);height:2rem;cursor:pointer}
+.bar{display:flex;height:34px;border:2px solid var(--ink);overflow:hidden;font-weight:700;font-size:.9rem}
+.bar span{display:flex;align-items:center;padding-inline:.6rem;white-space:nowrap;transition:width .3s}
+.bar .you{background:var(--amber);width:60%}
+.bar .us{background:var(--ink);color:var(--paper);flex:1}
+.bar-note{display:flex;justify-content:space-between;font-size:.9rem;margin-top:.5rem;font-variant-numeric:tabular-nums}
+
+/* Servizi */
+.services{padding:0 0 clamp(3.5rem,8vw,6.5rem)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+@media (max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
+.card{position:relative;background:var(--white);border:2px solid var(--ink);padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;bottom:0;height:8px;width:100%;background:var(--amber);transform:scaleX(.18);transform-origin:0 50%;transition:transform .35s}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 8px 0 var(--ink)}
+.card:hover::after,.card:focus-within::after{transform:scaleX(1)}
+.card .n{font-family:var(--display);font-weight:900;font-size:3rem;line-height:.8;color:var(--line);transition:color .2s}
+.card:hover .n{color:var(--amber)}
+.card p{color:var(--steel);font-size:1rem}
+.tag{margin-top:auto;font-weight:700;font-size:.9rem;padding-top:.8rem}
+.tag em{font-style:normal;background:var(--ink);color:var(--amber);padding:.15rem .5rem;margin-right:.4rem;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+
+/* Stima */
+.estimate{background:#DDE4EA;padding:clamp(3.5rem,8vw,6.5rem) 0;border-block:3px solid var(--ink)}
+.est-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,3rem);align-items:start;margin-top:2.2rem}
+@media (max-width:860px){.est-grid{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:2px solid var(--ink);padding:1.6rem}
+.presets{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.field{margin-bottom:1.5rem}
+.field>label,.field>.lbl{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-bottom:.5rem}
+output{font-family:var(--display);font-weight:900;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.cap{position:relative;height:30px;border:2px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(14,32,56,.25) calc(10% - 2px) 10%)}
+.cap-fill{position:absolute;inset:0 auto 0 0;width:50%;background:var(--amber);transition:width .35s cubic-bezier(.3,.8,.3,1)}
+.cap-note{font-size:.9rem;color:var(--steel);margin-top:.4rem}
+select,input[type=text],input[type=tel],input[type=email],textarea,input[type=date]{width:100%;padding:.75rem .85rem;border:2px solid var(--ink);background:#fff;font:inherit;color:inherit;border-radius:0}
+.inline{display:flex;gap:.6rem}
+.inline .btn{padding:.6rem 1rem;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.code-msg{font-size:.9rem;margin-top:.4rem;min-height:1.4em;color:var(--steel)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.check{display:flex;gap:.7rem;align-items:center;padding:.5rem 0;font-weight:500;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;flex:none;accent-color:var(--ink)}
+.result{background:var(--ink);color:var(--paper);padding:1.8rem;position:sticky;top:calc(var(--head) + 1rem)}
+.result small{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-size:1rem}
+.price{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,6vw,3.9rem);line-height:1;margin:.4rem 0 .3rem;font-variant-numeric:tabular-nums}
+.price span{font-size:.5em;color:var(--steel-lt);margin-right:.35rem}
+.was{color:var(--steel-lt);text-decoration:line-through;font-variant-numeric:tabular-nums;min-height:1.5em;margin-bottom:.8rem}
+.disc{display:none;color:var(--amber);font-weight:700;margin-bottom:.8rem}
+.result dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;border-top:2px solid var(--steel);padding-top:1rem}
+.result dt{color:var(--steel-lt)}
+.result dd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.result p.fine{margin-top:1.2rem;color:var(--steel-lt)}
+
+/* FAQ + contatto */
+.faq-contact{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.fc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+@media (max-width:860px){.fc-grid{grid-template-columns:1fr}}
+details{border-top:2px solid var(--ink)}
+details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 0;font-weight:700;font-size:1.1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);font-size:1.8rem;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 2rem 1.2rem 0;color:var(--steel)}
+.contact-box{background:var(--ink);color:var(--paper);padding:clamp(1.4rem,3vw,2.2rem)}
+.contact-box h2{margin-bottom:1.2rem}
+.contact-box label{display:block;font-weight:700;margin-bottom:.35rem;font-size:.95rem}
+.contact-box .f{margin-bottom:1rem}
+.contact-box input,.contact-box textarea,.contact-box select{border-color:var(--paper);background:var(--ink-2);color:var(--paper)}
+.contact-box textarea{min-height:6.5rem;resize:vertical}
+.contact-box .btn{--bg:var(--amber);border-color:var(--amber);box-shadow:4px 4px 0 var(--paper);width:100%}
+.contact-box .btn:hover{box-shadow:6px 6px 0 var(--paper)}
+.contact-box .check{font-weight:400;font-size:.92rem;align-items:flex-start}
+.contact-box .check input{margin-top:.2rem;accent-color:var(--amber)}
+.contact-box a{color:var(--amber)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#status{margin-top:1rem;padding:.9rem 1rem;border-left:6px solid var(--amber);background:var(--ink-2);font-size:.95rem}
+#status[hidden]{display:none}
+footer{background:var(--ink);color:var(--steel-lt);padding:2.2rem 0 2.6rem;font-size:.92rem;border-top:6px solid var(--amber)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem}
+footer b{color:var(--paper)}
+footer details{border:0;margin-top:.6rem}
+footer summary{font-size:.92rem;padding:.3rem 0;justify-content:flex-start;font-weight:500}
+footer summary::after{content:none}
+footer details p{padding:.3rem 0 0;color:var(--steel-lt);max-width:46rem}
+
+/* Barra mobile: chiama e preventivo a un tocco */
+.mobile-bar{display:none}
+@media (max-width:640px){
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0 0;z-index:60;background:var(--ink);padding:.6rem var(--gutter);gap:.6rem;border-top:3px solid var(--amber)}
+  .mobile-bar .btn{padding:.7rem;box-shadow:none;border-color:var(--amber)}
+  .mobile-bar .btn.ghost{color:var(--paper)}
+  body{padding-bottom:4.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Una mano in Ticino, inizio pagina">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#FFB81C"><rect x="8" y="7" width="5.2" height="18" rx="2.6"/><rect x="14.6" y="3" width="5.2" height="22" rx="2.6"/><rect x="21.2" y="4" width="5.2" height="21" rx="2.6"/><rect x="27.8" y="9" width="5.2" height="16" rx="2.6"/><rect x="8" y="16" width="25" height="18" rx="8"/><rect x="2.6" y="19" width="5.2" height="13" rx="2.6" transform="rotate(-25 5 25)"/></g><rect x="19" y="26" width="6" height="6" fill="#D7263D"/></svg>
+      Una mano in Ticino
+    </a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#come-funziona">Come funziona</a>
+      <a href="#vantaggi">Vantaggi</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#stima">Stima</a>
+      <a href="#contatto">Contatto</a>
+    </nav>
+    <div class="head-cta">
+      <a class="tel" data-cfg="phone" data-cfg-href="tel" href="#contatto">+41 XX XXX XX XX</a>
+      <a class="btn" href="#contatto">Preventivo</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="h1">
+        <span class="line"><span class="w">Cantine,</span> <span class="w">garage</span> <span class="w">e</span> <span class="w">magazzini.</span></span>
+        <span class="line"><span class="w">Li</span> <span class="w hl"><i class="hl-bar" aria-hidden="true"></i>svuotiamo</span> <span class="w">noi.</span></span>
+      </h1>
+      <p class="hero-lead">Sgomberi in tutto il Ticino, il sabato e la domenica: non perdete un giorno di lavoro. Carichiamo noi, smaltiamo a norma e, se volete, vendiamo ciò che ha ancora valore.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contatto">Richiedi un preventivo <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#stima">Calcola una stima</a>
+      </div>
+    </div>
+
+    <div class="ba" id="ba">
+      <div class="ba-stage" id="baStage" style="--p:6%">
+        <svg class="ba-layer ba-before" id="baBefore" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <svg class="ba-layer ba-after" id="baAfter" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <span class="ba-tag ba-tag-after">Dopo</span>
+        <span class="ba-tag ba-tag-before">Prima</span>
+        <div class="ba-line"><span class="ba-handle" aria-hidden="true">‹›</span></div>
+        <span class="ba-hint" id="baHint" aria-hidden="true">Trascina il pallino verso destra</span>
+        <input type="range" id="baRange" min="0" max="100" value="6" aria-label="Confronto prima e dopo. Spostando il cursore verso destra il locale si svuota.">
+      </div>
+      <div class="ba-tabs" role="group" aria-label="Tipo di locale">
+        <button type="button" class="chip" data-scene="cantina" aria-pressed="true">Cantina</button>
+        <button type="button" class="chip" data-scene="garage" aria-pressed="false">Garage</button>
+        <button type="button" class="chip" data-scene="magazzino" aria-pressed="false">Magazzino</button>
+        <span class="ba-cap">Illustrazione di esempio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      <li>Sabato e domenica</li>
+      <li>Tutto il Ticino</li>
+      <li>Preventivo gratuito</li>
+      <li>Prezzo scritto prima di iniziare</li>
+      <li>Smaltimento a norma</li>
+    </ul>
+  </div>
+</div>
+
+<section class="load dark" id="come-funziona" aria-labelledby="h-load">
+  <div class="load-stage">
+    <div class="wrap load-grid">
+      <div class="load-copy">
+        <p class="kicker">Come funziona</p>
+        <h2 id="h-load">Quattro mosse e lo spazio è libero</h2>
+        <ol class="steps">
+          <li class="step"><b>01</b><div><h3>Ci scrivete e mandate qualche foto</h3><p>Vediamo cosa c’è e vi diamo un prezzo scritto, senza sorprese.</p></div></li>
+          <li class="step"><b>02</b><div><h3>Carichiamo noi</h3><p>Il sabato o la domenica, quando siete liberi. Voi non toccate niente.</p></div></li>
+          <li class="step"><b>03</b><div><h3>Portiamo via e smaltiamo</h3><p>Tutto va a centri di smaltimento e riciclo a norma.</p></div></li>
+          <li class="step"><b>04</b><div><h3>Lasciamo pulito</h3><p>Locale scopato e chiavi riconsegnate. Fatto.</p></div></li>
+        </ol>
+        <p class="meter"><span id="m3count">14</span> m³ caricati</p>
+      </div>
+      <div class="load-scene">
+        <svg viewBox="-200 80 1450 400" role="img" aria-label="Un camion viene caricato con armadio, divano, materasso, tavolo, scatoloni e una lampada, poi parte.">
+          <rect x="-200" y="452" width="1450" height="30" fill="#07111F"/>
+          <line x1="-200" y1="468" x2="1250" y2="468" stroke="#FFB81C" stroke-width="4" stroke-dasharray="46 40"/>
+          <line x1="-200" y1="451" x2="1250" y2="451" stroke="#4F6277" stroke-width="3"/>
+          <g id="rig">
+            <rect x="356" y="390" width="772" height="22" fill="#223A59"/>
+            <rect x="366" y="116" width="506" height="270" fill="#17304F"/>
+            <rect x="360" y="104" width="522" height="12" fill="#FFB81C"/>
+            <rect x="872" y="110" width="10" height="286" fill="#FFB81C"/>
+            <rect x="360" y="386" width="530" height="10" fill="#FFB81C"/>
+            <path d="M890 200 H1010 Q1040 200 1058 232 L1100 296 Q1115 312 1115 330 V390 H890 Z" fill="#FFB81C"/>
+            <path d="M1000 214 H1020 Q1034 214 1044 232 L1066 274 H1000 Z" fill="#BFD3E3"/>
+            <rect x="1096" y="340" width="26" height="22" fill="#0E2038"/>
+            <text x="900" y="372" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-weight="900" font-size="34" fill="#0E2038" letter-spacing="2">MANO</text>
+            <g id="it-lamp"><line x1="852" y1="390" x2="852" y2="250" stroke="#BFD3E3" stroke-width="5"/><polygon points="836,250 868,250 862,216 842,216" fill="#FFB81C" stroke="#0E2038" stroke-width="3"/><rect x="838" y="385" width="28" height="5" fill="#BFD3E3"/></g>
+            <g id="it-armadio"><rect x="380" y="200" width="92" height="190" rx="3" fill="#C9D0D3" stroke="#0E2038" stroke-width="3"/><line x1="426" y1="204" x2="426" y2="386" stroke="#0E2038" stroke-width="3"/><circle cx="417" cy="300" r="4" fill="#0E2038"/><circle cx="435" cy="300" r="4" fill="#0E2038"/></g>
+            <g id="it-divano"><rect x="496" y="262" width="188" height="50" rx="12" fill="#7F9CB4" stroke="#0E2038" stroke-width="3"/><rect x="484" y="300" width="212" height="62" rx="10" fill="#9DB6C9" stroke="#0E2038" stroke-width="3"/><rect x="478" y="288" width="26" height="82" rx="10" fill="#7F9CB4" stroke="#0E2038" stroke-width="3"/><rect x="676" y="288" width="26" height="82" rx="10" fill="#7F9CB4" stroke="#0E2038" stroke-width="3"/><rect x="496" y="370" width="8" height="20" fill="#0E2038"/><rect x="676" y="370" width="8" height="20" fill="#0E2038"/></g>
+            <g id="it-materasso"><rect x="500" y="226" width="184" height="34" rx="8" fill="#F3F5F7" stroke="#0E2038" stroke-width="3"/><path d="M520 243 H664" stroke="#A9BACB" stroke-width="3" stroke-dasharray="10 8"/></g>
+            <g id="it-tavolo"><rect x="704" y="332" width="142" height="14" rx="3" fill="#B98B4E" stroke="#0E2038" stroke-width="3"/><rect x="712" y="346" width="10" height="44" fill="#B98B4E" stroke="#0E2038" stroke-width="3"/><rect x="828" y="346" width="10" height="44" fill="#B98B4E" stroke="#0E2038" stroke-width="3"/></g>
+            <g id="it-box1"><rect x="722" y="284" width="64" height="48" fill="#C79A62" stroke="#0E2038" stroke-width="3"/><rect x="746" y="284" width="16" height="48" fill="#E3C79A"/></g>
+            <g id="it-box2"><rect x="792" y="300" width="48" height="32" fill="#D4AB74" stroke="#0E2038" stroke-width="3"/><rect x="808" y="300" width="14" height="32" fill="#E9D3AE"/></g>
+            <g class="wheel"><circle cx="470" cy="415" r="34" fill="#07111F"/><circle cx="470" cy="415" r="15" fill="#A9BACB"/><rect x="466" y="384" width="8" height="12" fill="#4F6277"/></g>
+            <g class="wheel"><circle cx="560" cy="415" r="34" fill="#07111F"/><circle cx="560" cy="415" r="15" fill="#A9BACB"/><rect x="556" y="384" width="8" height="12" fill="#4F6277"/></g>
+            <g class="wheel"><circle cx="1020" cy="415" r="34" fill="#07111F"/><circle cx="1020" cy="415" r="15" fill="#A9BACB"/><rect x="1016" y="384" width="8" height="12" fill="#4F6277"/></g>
+          </g>
+        </svg>
+        <p id="done" aria-hidden="true">Spazio libero ✓</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="perks" id="vantaggi" aria-labelledby="h-perks">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">Cosa ci distingue</p><h2 id="h-perks">Due cose che gli altri non fanno</h2></div>
+      <p class="lead">Premiamo chi ci raccomanda e restituiamo valore a chi sgombera cose ancora buone.</p>
+    </div>
+    <div class="duo">
+      <article class="perk">
+        <span class="badge" aria-hidden="true">−10% + −10%</span>
+        <h3>Porta un amico, risparmiate in due</h3>
+        <ol>
+          <li><span>Dopo il nostro lavoro ricevi il tuo <b>codice amico</b> (es. MANO-ROSSI).</span></li>
+          <li><span>Un amico ci chiama e lo indica: <b>−10% sul suo sgombero</b>.</span></li>
+          <li><span>Quando l’amico ha pagato, anche tu hai <b>−10% sul prossimo lavoro</b>.</span></li>
+        </ol>
+        <p class="fine">Lo sconto si applica al totale dei lavori e non è cumulabile con altre offerte. Hai un codice? Inseriscilo nella stima qui sotto.</p>
+        <a class="btn" href="#stima">Prova con un codice <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="perk sell">
+        <span class="badge" aria-hidden="true">60% a te</span>
+        <h3>Non buttiamo ciò che vale</h3>
+        <ol>
+          <li><span>Al sopralluogo scegliamo i pezzi che si possono <b>rivendere</b>.</span></li>
+          <li><span>Foto e annuncio online li facciamo noi, <b>prima</b> del giorno dello sgombero.</span></li>
+          <li><span>Ciò che si vende lo ritira il compratore. Il resto lo portiamo via.</span></li>
+          <li><span>Del ricavato <b>una quota è tua</b>, via bonifico o come sconto sul lavoro.</span></li>
+        </ol>
+        <div class="split">
+          <label for="sale">Prezzo di vendita di un mobile <output id="saleOut" for="sale">CHF 400</output></label>
+          <input type="range" id="sale" min="50" max="1500" step="50" value="400">
+          <div class="bar" aria-hidden="true"><span class="you" id="barYou">A te</span><span class="us">A noi</span></div>
+          <div class="bar-note"><span>A te: <b id="youAmt">CHF 240</b></span><span>A noi: <b id="usAmt">CHF 160</b></span></div>
+        </div>
+        <p class="fine">La quota è del <span data-cfg="clientPct">60</span>% del ricavato. Nessun costo se il pezzo non si vende.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servizi" aria-labelledby="h-serv">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">Servizi</p><h2 id="h-serv">Che cosa sgomberiamo</h2></div>
+      <p class="lead">I volumi indicati sono tipici: il sopralluogo, o le foto, li precisano.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><span class="n">01</span><h3>Cantine</h3><p>Anche con scale strette e senza ascensore. Portiamo giù a mano, scatolone per scatolone.</p><p class="tag"><em>Tipico</em>4–10 m³</p></article>
+      <article class="card"><span class="n">02</span><h3>Garage</h3><p>Pneumatici, attrezzi, mobili da giardino e tutto ciò che si è accumulato negli anni.</p><p class="tag"><em>Tipico</em>6–15 m³</p></article>
+      <article class="card"><span class="n">03</span><h3>Magazzini e depositi</h3><p>Scaffalature, bancali, archivi. Pianifichiamo sul weekend per non fermare l’attività.</p><p class="tag"><em>Tipico</em>15–40 m³</p></article>
+      <article class="card"><span class="n">04</span><h3>Appartamenti</h3><p>Svuotamento completo prima della consegna delle chiavi, con smontaggio dei mobili.</p><p class="tag"><em>Tipico</em>10–25 m³</p></article>
+      <article class="card"><span class="n">05</span><h3>Uffici e negozi</h3><p>Scrivanie, scaffali, arredi. Si lavora nel fine settimana, il lunedì è tutto pronto.</p><p class="tag"><em>Tipico</em>15–40 m³</p></article>
+      <article class="card"><span class="n">06</span><h3>Case ed eredità</h3><p>Più persone e più tempo, con un solo riferimento. Separiamo ciò che va conservato o venduto.</p><p class="tag"><em>Tipico</em>30–80 m³</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="estimate" id="stima" aria-labelledby="h-est">
+  <div class="wrap">
+    <p class="kicker">Stima in 20 secondi</p>
+    <h2 id="h-est">Quanto costa sgomberare?</h2>
+    <div class="est-grid">
+      <form class="panel" id="estimator" autocomplete="off">
+        <div class="presets" role="group" aria-label="Scelte rapide">
+          <button type="button" class="chip" data-m3="6">Cantina</button>
+          <button type="button" class="chip" data-m3="10">Garage</button>
+          <button type="button" class="chip" data-m3="15" aria-pressed="true">Appartamento 3 locali</button>
+          <button type="button" class="chip" data-m3="30">Magazzino</button>
+        </div>
+        <div class="field">
+          <label for="m3">Volume da sgomberare <output id="m3out" for="m3">15 m³</output></label>
+          <input type="range" id="m3" min="2" max="40" step="1" value="15">
+          <div class="cap" aria-hidden="true"><div class="cap-fill" id="capfill"></div></div>
+          <p class="cap-note" id="capnote"></p>
+        </div>
+        <div class="field">
+          <label for="floors">Piani da scendere senza ascensore</label>
+          <select id="floors">
+            <option value="0">Nessuno: ascensore o piano terra</option>
+            <option value="1">1 piano</option><option value="2">2 piani</option><option value="3">3 piani</option><option value="4">4 piani</option><option value="5">5 piani o più</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="lbl">Opzioni</span>
+          <label class="check"><input type="checkbox" id="clean"> Pulizia finale dei locali</label>
+          <label class="check"><input type="checkbox" id="appl"> Frigorifero o lavatrice da smaltire</label>
+        </div>
+        <div class="field">
+          <label for="code">Codice amico (facoltativo)</label>
+          <div class="inline"><input type="text" id="code" placeholder="MANO-ROSSI" autocapitalize="characters" spellcheck="false"><button type="button" class="btn" id="codeBtn">Applica</button></div>
+          <p class="code-msg" id="codeMsg" role="status"></p>
+        </div>
+      </form>
+      <div class="result" aria-live="polite">
+        <small>Stima indicativa</small>
+        <div class="price"><span>CHF</span><b id="pr">–</b></div>
+        <p class="was" id="was"></p>
+        <p class="disc" id="disc">Sconto amico −10% applicato</p>
+        <dl>
+          <dt>Squadra</dt><dd id="crew">–</dd>
+          <dt>Tempo</dt><dd id="hrs">–</dd>
+          <dt>Quando</dt><dd id="days">–</dd>
+          <dt>Viaggi</dt><dd id="trips">–</dd>
+        </dl>
+        <p class="fine">Stima indicativa. Il prezzo fisso lo scriviamo dopo aver visto le foto o fatto il sopralluogo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-contact" id="domande" aria-label="Domande e contatto">
+  <div class="wrap fc-grid">
+    <div>
+      <p class="kicker">Domande</p>
+      <h2 style="margin-bottom:1.6rem">Prima di scriverci</h2>
+      <details open><summary>Lavorate solo nel weekend?</summary><p>Sì, il sabato e la domenica. Per voi è un vantaggio: nessun giorno di ferie da prendere. Ci scrivete quando volete e vi rispondiamo entro <span data-cfg="replyTime">48 ore</span>.</p></details>
+      <details><summary>Quanto costa?</summary><p>Dipende da volume, piani e smaltimento. La stima qui sopra dà un’idea; dopo le foto o il sopralluogo vi mandiamo un prezzo fisso scritto.</p></details>
+      <details><summary>Cosa non ritirate?</summary><p>Rifiuti pericolosi o speciali (vernici, solventi, amianto, batterie) richiedono canali dedicati. Ditecelo prima: vi indichiamo come procedere.</p></details>
+      <details><summary>Come funziona il codice amico?</summary><p>Chi ci raccomanda riceve un codice. L’amico lo indica quando ci chiama e ha −10%. Quando ha pagato, anche chi l’ha raccomandato ha −10% sul prossimo lavoro.</p></details>
+      <details><summary>Come funziona la vendita dei miei mobili?</summary><p>Scegliamo insieme i pezzi con valore, li mettiamo online e li vendiamo. Una quota del ricavato è vostra. Se un pezzo non si vende, non pagate nulla per la vendita.</p></details>
+      <details><summary>Devo essere presente?</summary><p>Basta che ci siano le chiavi e una lista di ciò che resta. Se preferite, passate a metà giornata per un controllo.</p></details>
+      <!-- Le recensioni vere dei clienti vanno qui, tra le domande e il contatto, quando ci saranno. -->
+    </div>
+    <div class="contact-box dark" id="contatto">
+      <p class="kicker">Contatto</p>
+      <h2>Richiedi un preventivo</h2>
+      <form id="contact" novalidate>
+        <div class="hp" aria-hidden="true"><label for="website">Non compilare</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="f"><label for="cn">Nome *</label><input type="text" id="cn" name="nome" autocomplete="name" required></div>
+        <div class="row2">
+          <div class="f"><label for="ct">Telefono</label><input type="tel" id="ct" name="telefono" autocomplete="tel"></div>
+          <div class="f"><label for="ce">Email</label><input type="email" id="ce" name="email" autocomplete="email"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="cl">Località *</label><input type="text" id="cl" name="localita" placeholder="es. Bellinzona" required></div>
+          <div class="f"><label for="ck">Cosa c’è da svuotare</label><select id="ck" name="tipo"><option>Cantina</option><option>Garage</option><option>Magazzino</option><option>Appartamento</option><option>Ufficio o negozio</option><option>Casa intera</option><option>Altro</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="cw">Giorno preferito</label><select id="cw" name="giorno"><option>Sabato</option><option>Domenica</option><option>Indifferente</option></select></div>
+          <div class="f"><label for="cc">Codice amico</label><input type="text" id="cc" name="codice" placeholder="MANO-ROSSI"></div>
+        </div>
+        <div class="f"><label for="cd">Descrizione</label><textarea id="cd" name="descrizione" placeholder="Es. cantina con scaffali, 2° piano senza ascensore. Le foto le mando dopo."></textarea></div>
+        <label class="check"><input type="checkbox" id="csell" name="vendita"> Ho mobili in buono stato e mi interessa farli vendere</label>
+        <label class="check"><input type="checkbox" id="cpriv" required> Ho letto l’informativa sulla <a href="#privacy">privacy</a> *</label>
+        <button class="btn" type="submit" id="sendBtn">Invia richiesta <span class="arr" aria-hidden="true">→</span></button>
+        <p id="status" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Una mano in Ticino</b><br>Sgomberi di cantine, garage e magazzini<br><a data-cfg="email" data-cfg-href="mailto" href="#contatto">info@tuodominio.ch</a> · <span data-cfg="phone">+41 XX XXX XX XX</span></div>
+    <div>Sabato e domenica · Tutto il Ticino<br>© <span id="yr"></span> Una mano in Ticino</div>
+  </div>
+  <div class="wrap">
+    <details id="privacy"><summary>Informativa sulla privacy</summary><p>I dati inseriti nel modulo (nome, contatti, località, descrizione) servono solo per rispondere alla richiesta e preparare il preventivo. Non li cediamo a terzi. Puoi chiederne la cancellazione scrivendo all’indirizzo email qui sopra.</p></details>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn ghost" data-cfg-href="tel" href="#contatto">Chiama</a>
+  <a class="btn" href="#contatto">Preventivo</a>
+</div>
+
+<script>
+(function(){
+  /* =====================  DA MODIFICARE  ===================== */
+  var CONFIG={
+    phone:"+41 XX XXX XX XX",          // numero visibile
+    phoneHref:"+41000000000",          // numero per il tocco-per-chiamare (solo cifre e +)
+    email:"info@tuodominio.ch",
+    replyTime:"48 ore",
+    formEndpoint:"https://formsubmit.co/ajax/lwzazzolw@gmail.com", // TEST: le richieste arrivano a questa email. Vuoto = modalità demo
+    clientPct:60,                      // % del ricavato che va al cliente
+    referralPct:10,                    // sconto passaparola
+    truckM3:15,                        // capienza del vostro mezzo
+    price:{base:150,perM3:95,perFloorPerM3:6,extraTrip:150,clean:140,appliance:80,lo:.9,hi:1.1}
+  };
+  /* ========================================================== */
+
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fmt=function(n){return Math.round(n).toLocaleString("de-CH")};
+
+  $$("[data-cfg]").forEach(function(el){var k=el.dataset.cfg;if(CONFIG[k]!==undefined)el.textContent=CONFIG[k]});
+  $$("[data-cfg-href]").forEach(function(el){var t=el.dataset.cfgHref;el.href=t==="tel"?"tel:"+CONFIG.phoneHref:"mailto:"+CONFIG.email});
+  $("#yr").textContent=new Date().getFullYear();
+
+  /* ---------- Scene prima/dopo (illustrazioni di esempio) ---------- */
+  var R=function(x,y,w,h,f,e){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+(e||'')+'/>'};
+  var C=function(x,y,r,f,e){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" '+(e||'')+'/>'};
+  var E=function(x,y,rx,ry,f){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"/>'};
+  var L=function(a,b,c,d,s,w){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+s+'" stroke-width="'+(w||3)+'" stroke-linecap="round"/>'};
+  var K='stroke="#1a1208" stroke-width="2.5"';
+  var BOX=function(x,y,w,h,c){return R(x,y,w,h,c||'#C79A62',K)+R(x+w/2-7,y,14,h,'rgba(255,240,200,.55)')};
+  function stones(w,h,fill,line){var s=R(0,0,w,h,fill),i=0;for(var y=0;y<h;y+=46,i++){s+=L(0,y,w,y,line,2);for(var x=(i%2)*50;x<w;x+=100)s+=L(x,y,x,y+46,line,2)}return s}
+  function glow(cx){return '<path d="M'+cx+' 20 L'+(cx-170)+' 450 L'+(cx+170)+' 450 Z" fill="rgba(255,236,170,.16)"/>'+E(cx,446,320,34,'rgba(255,255,255,.16)')+L(40,420,760,420,'rgba(255,255,255,.18)',2)+L(80,470,720,470,'rgba(255,255,255,.14)',2)+L(745,290,772,436,'#8b6b3c',5)+R(752,424,36,14,'#d9b24a')}
+  var SC={};
+  SC.cantina={
+    room:stones(800,370,'#56626D','rgba(0,0,0,.2)')+L(0,40,800,40,'#8b5a3c',10)+'<path d="M570 190 V110 a50 50 0 0 1 100 0 V190 Z" fill="#CFE6F2"/>'+L(620,60,620,190,'#56626D',4)+L(400,0,400,70,'#222',3)+C(400,82,12,'#FFE9A8')+R(0,370,800,130,'#838D95')+L(0,415,800,415,'rgba(0,0,0,.12)',2)+L(0,460,800,460,'rgba(0,0,0,.12)',2)+R(0,366,800,8,'rgba(0,0,0,.28)'),
+    junk:BOX(40,360,110,80)+BOX(52,290,88,70,'#B98B4E')+BOX(64,236,64,54,'#D4AB74')+BOX(150,392,80,50,'#D4AB74')+R(250,210,120,230,'#8E7B63',K)+R(250,200,120,12,'#6f5e49',K)+L(310,214,310,436,'#1a1208',3)+C(298,330,4,'#1a1208')+C(322,330,4,'#1a1208')+R(390,372,90,66,'#2a2f35',K)+R(398,380,74,46,'#5a6a73')+L(425,372,405,340,'#1a1208',3)+L(445,372,470,342,'#1a1208',3)+C(520,408,34,'none','stroke="#1a1208" stroke-width="5"')+C(610,408,34,'none','stroke="#1a1208" stroke-width="5"')+L(520,408,560,360,'#C0392B',5)+L(560,360,610,408,'#C0392B',5)+L(520,408,610,408,'#C0392B',5)+R(660,300,46,140,'#A94442','rx="20" '+K)+R(715,350,60,10,'#8a6a3c',K)+L(722,360,722,436,'#1a1208',4)+L(768,360,768,436,'#1a1208',4)+R(715,392,60,10,'#8a6a3c',K),
+    clean:glow(400)
+  };
+  (function(){
+    var s='';for(var i=0;i<5;i++)s+=R(130+i*112,62,90,30,'#D6E8F2');
+    var d=R(110,50,580,310,'#B4BDC5',K);for(var j=1;j<6;j++)d+=L(110,50+j*52,690,50+j*52,'#8f99a3',3);
+    var tires='';for(var t=0;t<4;t++)tires+=E(90,430-t*22,50,17,'#1d1f22')+E(90,423-t*22,50,17,'#2d3035')+E(90,423-t*22,20,6,'#666');
+    var lad=L(300,120,360,440,'#d8a23a',6)+L(340,120,400,440,'#d8a23a',6);for(var r=0;r<7;r++){var q=r/6;lad+=L(300+60*q+4,130+310*q,340+60*q-4,130+310*q,'#d8a23a',4)}
+    SC.garage={
+      room:R(0,0,800,370,'#7A8590')+R(340,0,120,12,'#E9EEF2')+d+s+R(0,370,800,130,'#5E676F')+E(560,440,80,16,'rgba(0,0,0,.25)')+R(0,366,800,8,'rgba(0,0,0,.28)'),
+      junk:tires+BOX(170,380,100,60)+BOX(180,320,80,60,'#B98B4E')+lad+R(470,360,220,80,'#5D7B63',K)+R(470,320,220,50,'#6C8C72',K)+R(455,345,30,95,'#527058',K)+R(675,345,30,95,'#527058',K)+R(420,400,40,36,'#d33',K)+R(375,410,34,28,'#3a8',K),
+      clean:glow(400)+L(160,372,100,500,'#F2D14B',5)+L(640,372,700,500,'#F2D14B',5)
+    };
+  })();
+  (function(){
+    var wall=R(0,0,800,370,'#8794A0');for(var x=0;x<800;x+=20)wall+=L(x,0,x,370,'rgba(0,0,0,.1)',2);
+    var rack='',load='';
+    [40,290,540].forEach(function(x0,bi){
+      rack+=R(x0,70,8,360,'#1F4E8C')+R(x0+212,70,8,360,'#1F4E8C');
+      [170,270,370].forEach(function(y,li){
+        rack+=R(x0,y,220,10,'#E8801A');
+        for(var i=0;i<3;i++){var h=44-((i+li+bi)%3)*6;load+=BOX(x0+14+i*66,y-h,56,h,(i+li)%2?'#B98B4E':'#C79A62')}
+      });
+    });
+    load+=R(80,448,160,14,'#B58B50',K)+BOX(90,398,60,50)+BOX(160,406,70,42,'#B98B4E')+R(330,436,130,10,'#8a8f95',K)+R(340,446,8,30,'#555')+R(440,446,8,30,'#555')+R(345,400,100,36,'#5c6670',K)+R(580,388,56,70,'#6b7c8c',K)+L(580,411,636,411,'#1a1208',2)+L(580,434,636,434,'#1a1208',2);
+    SC.magazzino={
+      room:wall+R(0,370,800,130,'#6E7882')+L(0,478,800,478,'#F2C230',6)+rack+R(0,366,800,8,'rgba(0,0,0,.28)'),
+      junk:load,
+      clean:glow(400)
+    };
+  })();
+
+  var baB=$("#baBefore"),baA=$("#baAfter"),stage=$("#baStage"),range=$("#baRange"),hint=$("#baHint");
+  function scene(name){
+    var s=SC[name];
+    baB.innerHTML=s.room+s.junk;
+    baA.innerHTML=s.room+s.clean;
+    $$(".ba-tabs .chip").forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset.scene===name))});
+  }
+  function setP(v){stage.style.setProperty("--p",v+"%");range.value=v;if(v>12)hint.style.opacity="0"}
+  range.addEventListener("input",function(){if(demo)demo.kill();setP(+range.value)});
+  function fromX(x){var r=stage.getBoundingClientRect();return Math.max(0,Math.min(100,(x-r.left)/r.width*100))}
+  stage.addEventListener("pointerdown",function(e){
+    if(e.button>0)return;
+    if(demo)demo.kill();
+    stage.classList.add("drag");
+    try{stage.setPointerCapture(e.pointerId)}catch(_){}
+    setP(fromX(e.clientX));
+  });
+  stage.addEventListener("pointermove",function(e){if(stage.classList.contains("drag"))setP(fromX(e.clientX))});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(t){stage.addEventListener(t,function(){stage.classList.remove("drag")})});
+  $$(".ba-tabs .chip").forEach(function(c){c.addEventListener("click",function(){scene(c.dataset.scene)})});
+  scene("cantina");
+  var demo=null;
+
+  /* ---------- Stima ---------- */
+  var m3=$("#m3"),floors=$("#floors"),clean=$("#clean"),appl=$("#appl"),code=$("#code");
+  var shown={lo:0,hi:0,wlo:0,whi:0},first=true,disc=0;
+  var P=CONFIG.price;
+  function calc(){
+    var v=+m3.value,f=+floors.value;
+    var trips=Math.ceil(v/CONFIG.truckM3);
+    var total=P.base+P.perM3*v+P.perFloorPerM3*v*f+(trips-1)*P.extraTrip+(clean.checked?P.clean:0)+(appl.checked?P.appliance:0);
+    var wlo=Math.round(total*P.lo/10)*10,whi=Math.round(total*P.hi/10)*10;
+    var lo=Math.round(wlo*(1-disc)/10)*10,hi=Math.round(whi*(1-disc)/10)*10;
+    var hrs=Math.max(2,Math.round(((v*0.35*(1+0.15*f))/3+1)*2)/2);
+    $("#m3out").textContent=v+" m³";
+    $("#capfill").style.width=Math.min(100,v/CONFIG.truckM3*100)+"%";
+    $("#capnote").textContent=trips===1?"1 viaggio con il nostro mezzo":trips+" viaggi con il nostro mezzo";
+    $("#crew").textContent="3 persone";
+    $("#hrs").textContent="circa "+String(hrs).replace(".",",")+" ore";
+    $("#days").textContent=hrs>8?"sabato + domenica":"sabato o domenica";
+    $("#trips").textContent=trips;
+    $("#was").textContent=disc?"CHF "+fmt(wlo)+" – "+fmt(whi):"";
+    $("#disc").style.display=disc?"block":"none";
+    $("#disc").textContent="Sconto amico −"+CONFIG.referralPct+"% applicato";
+    var out=$("#pr"),paint=function(){out.textContent=fmt(shown.lo)+" – "+fmt(shown.hi)};
+    if(reduce||first||!window.gsap){shown.lo=lo;shown.hi=hi;paint();first=false;return}
+    gsap.to(shown,{lo:lo,hi:hi,duration:.45,ease:"power2.out",overwrite:true,onUpdate:paint});
+  }
+  [m3,floors,clean,appl].forEach(function(el){el.addEventListener("input",function(){
+    $$(".presets .chip").forEach(function(c){c.setAttribute("aria-pressed",String(+c.dataset.m3===+m3.value))});calc()})});
+  $$(".presets .chip").forEach(function(c){c.addEventListener("click",function(){m3.value=c.dataset.m3;m3.dispatchEvent(new Event("input"))})});
+  function applyCode(){
+    var v=code.value.trim().toUpperCase(),msg=$("#codeMsg");
+    if(!v){disc=0;msg.textContent="";calc();return}
+    if(/^MANO-[A-Z0-9]{3,10}$/.test(v)){disc=CONFIG.referralPct/100;msg.textContent="Formato corretto: lo verifichiamo noi alla conferma del lavoro.";$("#cc").value=v}
+    else{disc=0;msg.textContent="Il codice ha questa forma: MANO-COGNOME."}
+    calc();
+  }
+  $("#codeBtn").addEventListener("click",applyCode);
+  code.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();applyCode()}});
+  $("#estimator").addEventListener("submit",function(e){e.preventDefault()});
+  calc();
+
+  /* ---------- Quota sulla vendita ---------- */
+  var sale=$("#sale");
+  function split(){
+    var v=+sale.value,you=v*CONFIG.clientPct/100;
+    $("#saleOut").textContent="CHF "+fmt(v);
+    $("#youAmt").textContent="CHF "+fmt(you);$("#usAmt").textContent="CHF "+fmt(v-you);
+    $("#barYou").style.width=CONFIG.clientPct+"%";
+  }
+  sale.addEventListener("input",split);split();
+
+  /* ---------- Modulo ---------- */
+  $("#contact").addEventListener("submit",function(e){
+    e.preventDefault();
+    var s=$("#status");s.hidden=false;
+    if($("#website").value){return}
+    if(!$("#cn").value.trim()||!$("#cl").value.trim()){s.textContent="Servono almeno nome e località.";return}
+    if(!$("#ct").value.trim()&&!$("#ce").value.trim()){s.textContent="Lasciaci un telefono o un’email, così possiamo risponderti.";return}
+    if(!$("#cpriv").checked){s.textContent="Per inviare devi confermare di aver letto l’informativa sulla privacy.";return}
+    if(!CONFIG.formEndpoint){s.textContent="Modalità di prova: la richiesta non è stata inviata a nessuno. Collega il modulo come spiegato nella guida.";return}
+    var fd=new FormData($("#contact"));fd.append("vendita",$("#csell").checked?"sì":"no");fd.append("_subject","Nuova richiesta di sgombero – Una mano in Ticino");fd.append("_template","table");fd.append("_captcha","false");
+    $("#sendBtn").disabled=true;s.textContent="Invio in corso…";
+    fetch(CONFIG.formEndpoint,{method:"POST",body:fd,headers:{Accept:"application/json"}}).then(function(r){
+      if(!r.ok)throw 0;s.textContent="Richiesta inviata. Ti rispondiamo entro "+CONFIG.replyTime+".";$("#contact").reset();
+    }).catch(function(){s.textContent="Invio non riuscito. Scrivici a "+CONFIG.email+" oppure chiama "+CONFIG.phone+".";}).then(function(){$("#sendBtn").disabled=false});
+  });
+
+  if(!window.gsap||!window.ScrollTrigger){return}
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Animazioni (solo con movimento consentito) ---------- */
+  var mm=gsap.matchMedia();
+  mm.add({ok:"(prefers-reduced-motion: no-preference)",pin:"(min-width: 820px) and (min-height: 640px)"},function(ctx){
+    if(!ctx.conditions.ok){return}
+    var pin=ctx.conditions.pin;
+
+    var h=gsap.timeline({defaults:{ease:"power3.out"}});
+    h.from(".hero .w",{yPercent:115,duration:.9,stagger:.07})
+     .from(".hl-bar",{scaleX:0,transformOrigin:"0 50%",duration:.6,ease:"power2.inOut"},"-=.35")
+     .from(".hero-lead,.hero-cta",{y:20,opacity:0,duration:.6,stagger:.1},"-=.4")
+     .from(".ba-stage",{y:40,opacity:0,duration:.8},"-=.8");
+    // il cursore del prima/dopo fa una passata da solo, poi resta in mano all'utente
+    var p={v:6};
+    demo=gsap.timeline({delay:1.4})
+      .to(p,{v:94,duration:3.2,ease:"power2.inOut",onUpdate:function(){setP(p.v)}})
+      .to(p,{v:50,duration:1.1,ease:"power2.inOut",onUpdate:function(){setP(p.v)}});
+
+    // scena camion
+    var piles={"#it-armadio":[-560,59,-5],"#it-divano":[-540,59,2],"#it-materasso":[-540,59,-3],"#it-tavolo":[-520,59,3],"#it-box1":[-520,59,4],"#it-box2":[-520,59,-3],"#it-lamp":[-880,59,2]};
+    Object.keys(piles).forEach(function(k){var q=piles[k];gsap.set(k,{x:q[0],y:q[1],rotation:q[2],transformOrigin:"50% 100%"})});
+    var steps=$$(".step"),cnt=$("#m3count"),c={v:0};
+    gsap.set(steps,{opacity:.38});gsap.set(steps[0],{opacity:1});
+    gsap.set("#done",{opacity:0,y:12});
+    cnt.textContent="0";
+
+    var tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{
+      trigger:pin?".load-stage":".load",
+      start:pin?"top 64px":"top 65%",
+      end:pin?"+=3200":"bottom 40%",
+      pin:pin?true:false,
+      scrub:.6,
+      invalidateOnRefresh:true
+    }});
+    function load(sel,at,dur){
+      tl.to(sel,{x:0,rotation:0,duration:dur,ease:"power1.inOut"},at)
+        .to(sel,{y:-170,duration:dur*.5,ease:"power2.out"},at)
+        .to(sel,{y:0,duration:dur*.5,ease:"power2.in"},at+dur*.5);
+    }
+    function stepTo(prev,next,at){tl.to(steps[prev],{opacity:.38,duration:.3},at).to(steps[next],{opacity:1,duration:.3},at)}
+    tl.to({},{duration:.8},0);
+    stepTo(0,1,1);
+    load("#it-armadio",1,1.3);load("#it-divano",1.7,1.3);load("#it-materasso",2.5,1.2);load("#it-tavolo",3.1,1.2);load("#it-box1",3.7,1.1);load("#it-box2",4.1,1.1);load("#it-lamp",4.4,1.1);
+    tl.to(c,{v:14,duration:4.5,onUpdate:function(){cnt.textContent=Math.round(c.v)}},1);
+    stepTo(1,2,5.8);
+    tl.to("#rig",{x:1700,duration:2.4,ease:"power2.in"},6.2)
+      .to(".wheel",{rotation:900,transformOrigin:"50% 50%",duration:2.4,ease:"power2.in"},6.2);
+    stepTo(2,3,8.4);
+    tl.to("#done",{opacity:1,y:0,duration:.6,ease:"power2.out"},8.7).to({},{duration:.8},9.4);
+
+    ScrollTrigger.batch(".card,.perk",{start:"top 90%",once:true,onEnter:function(b){gsap.from(b,{y:36,stagger:.1,duration:.7,ease:"power3.out"})}});
+  });
+})();
+</script>
+</body>
+</html>
