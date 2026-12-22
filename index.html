@@ -63,6 +63,7 @@ h3{font-size:1.55rem;font-weight:800}
 .nav a:hover{background-size:100% 3px}
 .head-cta{display:flex;align-items:center;gap:1rem}
 .tel{font-weight:700;white-space:nowrap;text-decoration:none}
+.direct{margin:.2rem 0 1.1rem;line-height:1.7}.direct a{color:inherit;font-weight:700}
 @media (max-width:980px){.nav{display:none}}
 @media (max-width:640px){.tel{display:none}}
 
@@ -266,7 +267,7 @@ footer details p{padding:.3rem 0 0;color:var(--steel-lt);max-width:46rem}
       <a href="#contatto">Contatto</a>
     </nav>
     <div class="head-cta">
-      <a class="tel" data-cfg="phone" data-cfg-href="tel" href="#contatto">+41 XX XXX XX XX</a>
+      <a class="tel" data-cfg="phone" data-cfg-href="tel" href="#contatto">076 295 27 25</a>
       <a class="btn" href="#contatto">Preventivo</a>
     </div>
   </div>
@@ -492,6 +493,7 @@ footer details p{padding:.3rem 0 0;color:var(--steel-lt);max-width:46rem}
     <div class="contact-box dark" id="contatto">
       <p class="kicker">Contatto</p>
       <h2>Richiedi un preventivo</h2>
+      <p class="direct">Preferisci scriverci o chiamarci? <span data-contacts></span></p>
       <form id="contact" novalidate>
         <div class="hp" aria-hidden="true"><label for="website">Non compilare</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="f"><label for="cn">Nome *</label><input type="text" id="cn" name="nome" autocomplete="name" required></div>
@@ -520,7 +522,7 @@ footer details p{padding:.3rem 0 0;color:var(--steel-lt);max-width:46rem}
 
 <footer>
   <div class="wrap">
-    <div><b>Una mano in Ticino</b><br>Sgomberi di cantine, garage e magazzini<br><a data-cfg="email" data-cfg-href="mailto" href="#contatto">info@tuodominio.ch</a> · <span data-cfg="phone">+41 XX XXX XX XX</span></div>
+    <div><b>Una mano in Ticino</b><br>Sgomberi di cantine, garage e magazzini<br><span data-contacts></span></div>
     <div>Sabato e domenica · Tutto il Ticino<br>© <span id="yr"></span> Una mano in Ticino</div>
   </div>
   <div class="wrap">
@@ -537,11 +539,15 @@ footer details p{padding:.3rem 0 0;color:var(--steel-lt);max-width:46rem}
 (function(){
   /* =====================  DA MODIFICARE  ===================== */
   var CONFIG={
-    phone:"+41 XX XXX XX XX",          // numero visibile
-    phoneHref:"+41000000000",          // numero per il tocco-per-chiamare (solo cifre e +)
-    email:"info@tuodominio.ch",
+    phone:"076 295 27 25",             // numero mostrato in alto (il primo della lista)
+    phoneHref:"+41762952725",          // numero per il tocco-per-chiamare (solo cifre e +)
+    phones:[                           // tutti i numeri: per aggiungerne uno basta una riga
+      {name:"Victor",phone:"076 295 27 25",href:"+41762952725"},
+      {name:"Diogo",phone:"076 575 13 27",href:"+41765751327"}
+    ],
+    email:"unamanointicino@gmail.com",
     replyTime:"48 ore",
-    formEndpoint:"https://formsubmit.co/ajax/95494ae43b3cc677f8dd395d027d5c11", // TEST: le richieste arrivano a questa email. Vuoto = modalità demo
+    formEndpoint:"https://formsubmit.co/ajax/unamanointicino@gmail.com", // le richieste arrivano a questa email. Vuoto = modalità demo
     clientPct:60,                      // % del ricavato che va al cliente
     referralPct:10,                    // sconto passaparola
     truckM3:15,                        // capienza del vostro mezzo
@@ -556,6 +562,10 @@ footer details p{padding:.3rem 0 0;color:var(--steel-lt);max-width:46rem}
 
   $$("[data-cfg]").forEach(function(el){var k=el.dataset.cfg;if(CONFIG[k]!==undefined)el.textContent=CONFIG[k]});
   $$("[data-cfg-href]").forEach(function(el){var t=el.dataset.cfgHref;el.href=t==="tel"?"tel:"+CONFIG.phoneHref:"mailto:"+CONFIG.email});
+  $$("[data-contacts]").forEach(function(el){
+    var h='<a href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>';
+    CONFIG.phones.forEach(function(p){h+=' · '+p.name+' <a href="tel:'+p.href+'">'+p.phone+'</a>'});
+    el.innerHTML=h});
   $("#yr").textContent=new Date().getFullYear();
 
   /* ---------- Scene prima/dopo (illustrazioni di esempio) ---------- */
